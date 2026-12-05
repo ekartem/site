@@ -48,12 +48,10 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 .card-thumb { grid-column:2; grid-row:1 / span 2; align-self:start; width:150px; aspect-ratio:16/9; object-fit:contain; padding:4px; background:#fff; border:1px solid var(--line); border-radius:8px; }
 .card-eyebrow { grid-column:1; grid-row:1; align-self:start; }
 .card-title { grid-column:1; grid-row:2; align-self:start; }
-.card-text, .card-meta { grid-column:1 / -1; }
+.card-text { grid-column:1 / -1; }
 .card-eyebrow { justify-self:start; padding:3px 11px; color:var(--card-accent-dark); background:var(--card-soft); border-radius:999px; font-size:.66rem; font-weight:800; line-height:1.4; letter-spacing:.09em; text-transform:uppercase; }
 .card-title { margin-top:11px; color:var(--card-accent-dark); font-family:Georgia,"Times New Roman",serif; font-size:1.2rem; line-height:1.22; }
 .card-text { margin-top:9px; color:var(--soft-ink); font-size:.89rem; line-height:1.52; }
-.card-meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:13px; }
-.chip { padding:3px 9px; color:var(--muted); background:#fbfbf8; border:1px solid var(--line); border-radius:999px; font-size:.67rem; font-weight:700; line-height:1.5; letter-spacing:.02em; }
 
 .accent-rust { --card-accent:#8b3a2b; --card-accent-dark:#642519; --card-soft:#f4e3d9; --card-tint:#fdf8f4; --card-edge:#d3b3a3; --card-shadow:rgba(100,37,25,.15); }
 .accent-teal { --card-accent:#2f7180; --card-accent-dark:#1f4d59; --card-soft:#dcecef; --card-tint:#f6fbfb; --card-edge:#aac4ca; --card-shadow:rgba(31,77,89,.15); }
@@ -77,7 +75,7 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 
 @media (max-width:760px) { .project-grid{grid-template-columns:1fr} }
 @media (max-width:560px) { body{padding:24px 16px} .landing-card{padding:26px 20px 28px;border-radius:16px} .lang-switch{margin:0 auto 18px} .profile-link{width:100%;justify-content:center} .pub{grid-template-columns:1fr;gap:4px} }
-.subtitle{font-size:1.05rem} .bio p{font-size:1rem; color:var(--ink)} .profile-link{font-size:.92rem} .eyebrow,.strand-title{font-size:.82rem} .lang-opt{font-size:.8rem} .card-eyebrow{font-size:.76rem} .card-title{font-size:1.3rem} .card-text{font-size:1rem; color:var(--ink)} .chip{font-size:.8rem} .pub-year{font-size:.86rem} .pub-title{font-size:1rem} .pub-venue{font-size:.88rem} .doc-byline{font-size:.9rem} .doc-byline .byline-copy{font-size:.84rem}
+.subtitle{font-size:1.05rem} .bio p{font-size:1rem; color:var(--ink)} .profile-link{font-size:.92rem} .eyebrow,.strand-title{font-size:.82rem} .lang-opt{font-size:.8rem} .card-eyebrow{font-size:.76rem} .card-title{font-size:1.3rem} .card-text{font-size:1rem; color:var(--ink)} .pub-year{font-size:.86rem} .pub-title{font-size:1rem} .pub-venue{font-size:.88rem} .doc-byline{font-size:.9rem} .doc-byline .byline-copy{font-size:.84rem}
 @media (min-width:761px) { html{font-size:118.75%} .landing-card{width:min(100%,1180px)} h1{font-size:clamp(2.2rem,4.6vw,3rem)} }
 @media (max-width:760px) { html{font-size:106.25%} }
 @media (max-width:560px) { .card-thumb{grid-row:1; width:92px} .card-eyebrow{align-self:center} .card-title{grid-column:1 / -1} }
@@ -89,6 +87,9 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 .portrait { width:190px; height:190px; margin:6px 0 0; }
 @media (max-width:760px) { .masthead{grid-template-columns:1fr; gap:16px; text-align:center} .portrait{width:124px; height:124px; margin:0 auto} .masthead .bio{text-align:left} .masthead .profile-links{justify-content:center} }
 @media (prefers-reduced-motion:reduce) { .profile-link,.project-card,.lang-opt{transition:none} .profile-link:hover,.project-card:hover{transform:none} }
+.project-card { grid-template-rows:auto auto auto 1fr; align-content:stretch; }
+.card-foot { grid-column:1 / -1; grid-row:4; align-self:end; display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:16px; padding-top:11px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; }
+.card-open { color:var(--card-accent-dark); font-weight:700; white-space:nowrap; }
   </style>
 </head>
 <body>
@@ -125,14 +126,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
           <span class="card-eyebrow">Агентна модель</span>
           <span class="card-title">Динаміка корупції та довіри</span>
           <span class="card-text">Як розкрадання бюджетних коштів руйнує довіру громадян і як втрата довіри полегшує подальшу корупцію.</span>
-          <span class="card-meta"><span class="chip">Запустити модель</span><span class="chip">Вступ</span><span class="chip">Опис</span><span class="chip">EN / UA</span><span class="chip">Аудіо</span></span>
+                  <span class="card-foot"><span>Липень 2026</span><span class="card-open">Відкрити →</span></span>
         </a>
         <a class="project-card accent-teal" href="https://ekartem.github.io/corruption2/index_ua.html">
           <img class="card-thumb" src="thumbs/corruption2.svg" alt="Схема: патрон-клієнтська піраміда; одного учасника вилучено, а його клієнти приєднуються до інших" loading="lazy">
           <span class="card-eyebrow">Дослідницька програма</span>
           <span class="card-title">Стійкість корупційних мереж</span>
           <span class="card-text">Чому арешти корумпованих посадовців не руйнують мережу, до якої вони належать.</span>
-          <span class="card-meta"><span class="chip">Запустити модель</span><span class="chip">Вступ</span><span class="chip">Пропозиція</span><span class="chip">Опис</span><span class="chip">EN / UA</span><span class="chip">Аудіо</span></span>
+                  <span class="card-foot"><span>Серпень 2026</span><span class="card-open">Відкрити →</span></span>
         </a>
       </div>
     </section>
@@ -145,14 +146,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
           <span class="card-eyebrow">Дослідницька програма</span>
           <span class="card-title">Культура командування та її зміна знизу</span>
           <span class="card-text">Чому місійне командування лишається на папері і яке втручання забезпечує стійкі зміни після його завершення.</span>
-          <span class="card-meta"><span class="chip">Запустити модель</span><span class="chip">Вступ</span><span class="chip">Пропозиція</span><span class="chip">Опис</span><span class="chip">EN / UA</span></span>
+                  <span class="card-foot"><span>Серпень 2026</span><span class="card-open">Відкрити →</span></span>
         </a>
         <a class="project-card accent-olive" href="https://ekartem.github.io/military2/index_ua.html">
           <img class="card-thumb" src="thumbs/military2.svg" alt="Схема: правило виникає, поширюється, потрапляє до писаного порядку і лишається на папері" loading="lazy">
           <span class="card-eyebrow">Дослідницька програма</span>
           <span class="card-title">Неписані правила підрозділу</span>
           <span class="card-text">Як психологічній службі виявляти неписані правила підрозділу та впливати на них, не завдаючи шкоди людям, яким вони допомагають.</span>
-          <span class="card-meta"><span class="chip">Запустити модель</span><span class="chip">Вступ</span><span class="chip">Пропозиція</span><span class="chip">Опис</span><span class="chip">EN / UA</span><span class="chip">Відео</span></span>
+                  <span class="card-foot"><span>Липень–серпень 2026</span><span class="card-open">Відкрити →</span></span>
         </a>
       </div>
     </section>
@@ -165,7 +166,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
           <span class="card-eyebrow">Агентна модель</span>
           <span class="card-title">Виїзд <span class="nowrap">18-22</span></span>
           <span class="card-text">Як зміна вікової межі заборони на виїзд впливає на кількість молодих чоловіків, які залишаються в прифронтових містах.</span>
-          <span class="card-meta"><span class="chip">Запустити модель</span><span class="chip">Вступ</span><span class="chip">Дослідження</span><span class="chip">Опис</span><span class="chip">EN / UA</span><span class="chip">Відео</span></span>
+                  <span class="card-foot"><span>Серпень–вересень 2025</span><span class="card-open">Відкрити →</span></span>
+        </a>
+        <a class="project-card accent-blue" href="https://ekartem.github.io/refugee-relocation/index_ua.html">
+          <img class="card-thumb" src="thumbs/refugee-relocation.svg" alt="Схема: люди виїжджають із прифронтових міст на сході до безпечніших міст на заході, дехто повертається" loading="lazy">
+          <span class="card-eyebrow">Агентна модель</span>
+          <span class="card-title">Біженці: виїзд і повернення</span>
+          <span class="card-text">Чому люди тікають від війни і чому самих грошей може бути недостатньо, щоб вони повернулися.</span>
+                  <span class="card-foot"><span>Січень–липень 2025</span><span class="card-open">Відкрити →</span></span>
         </a>
       </div>
     </section>
