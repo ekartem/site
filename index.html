@@ -81,7 +81,9 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 @media (max-width:560px) { .card-thumb{grid-row:1; width:92px} .card-eyebrow{align-self:center} .card-title{grid-column:1 / -1} }
 .masthead { display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(22px,3.5vw,44px); align-items:start; text-align:left; }
 .masthead h1, .masthead .subtitle, .masthead .bio { max-width:none; margin-left:0; margin-right:0; }
-.masthead .profile-links { justify-content:flex-start; }
+.masthead .profile-links { grid-column:1 / -1; justify-content:flex-start; gap:8px; margin-top:0; }
+.masthead .profile-link { min-height:36px; padding:7px 14px; font-size:.86rem; }
+.masthead .profile-link .id { display:none; }
 .portrait { width:190px; height:190px; margin:6px 0 0; }
 @media (max-width:760px) { .masthead{grid-template-columns:1fr; gap:16px; text-align:center} .portrait{width:124px; height:124px; margin:0 auto} .masthead .bio{text-align:left} .masthead .profile-links{justify-content:center} }
 @media (prefers-reduced-motion:reduce) { .profile-link,.project-card,.lang-opt{transition:none} .profile-link:hover,.project-card:hover{transform:none} }
@@ -101,15 +103,16 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
         <h1 id="page-title">Artem Serdyuk</h1>
         <p class="subtitle">PhD in sociology · Senior Lecturer, Zhytomyr Polytechnic State University and National University of Kyiv-Mohyla Academy</p>
         <div class="bio">
-          <p>I am a sociologist who came to research from IT project management. I build agent-based models, simulations in which each person is a separate agent, and use them to study corruption, trust in institutions and the everyday culture of Ukrainian military units. I teach at Zhytomyr Polytechnic and Kyiv-Mohyla Academy. Each model below can be run in a browser and comes with a description.</p>
+          <p>I am a sociologist who came to research from IT project management. I build agent-based models, simulations in which each person is a separate agent, and use them to study social processes and phenomena in a wide range of areas, from the battlefield to history. I teach at Zhytomyr Polytechnic and Kyiv-Mohyla Academy. Each model below can be run in a browser and comes with a description.</p>
         </div>
-        <nav class="profile-links" aria-label="Researcher profiles and contact">
-          <a class="profile-link" href="https://orcid.org/0000-0002-0060-1311" target="_blank" rel="noopener"><span class="dot dot-orcid" aria-hidden="true"></span>ORCID <span class="id">0000-0002-0060-1311</span></a>
-          <a class="profile-link" href="https://scholar.google.com/citations?user=2ZJHz2UAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Google Scholar</a>
-          <a class="profile-link" href="mailto:a.serdiuk@ukma.edu.ua"><span class="dot" aria-hidden="true"></span>a.serdiuk@ukma.edu.ua</a>
-          <a class="profile-link" href="Artem_Serdyuk_CV_EN.pdf" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>CV (PDF)</a>
-        </nav>
       </div>
+      <nav class="profile-links" aria-label="Researcher profiles and contact">
+        <a class="profile-link" href="https://orcid.org/0000-0002-0060-1311" target="_blank" rel="noopener"><span class="dot dot-orcid" aria-hidden="true"></span>ORCID <span class="id">0000-0002-0060-1311</span></a>
+        <a class="profile-link" href="https://scholar.google.com/citations?user=2ZJHz2UAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Google Scholar</a>
+        <a class="profile-link" href="mailto:a.serdiuk@ukma.edu.ua"><span class="dot" aria-hidden="true"></span>a.serdiuk@ukma.edu.ua</a>
+        <a class="profile-link" href="Artem_Serdyuk_CV_EN.pdf" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>CV (PDF)</a>
+        <a class="profile-link" href="https://www.linkedin.com/in/aserdyuk/" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>LinkedIn</a>
+    </nav>
     </header>
 
     <section class="strand" aria-labelledby="strand-corruption">
