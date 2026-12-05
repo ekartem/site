@@ -42,6 +42,7 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 .project-card { display:grid; align-content:start; padding:19px 21px 17px; color:var(--ink); text-decoration:none; background:#fff; border:1px solid var(--line); border-top:4px solid var(--card-accent); border-radius:13px; transition:transform 160ms ease,border-color 160ms ease,background 160ms ease,box-shadow 160ms ease; }
 .project-card:hover { transform:translateY(-2px); background:var(--card-tint); border-color:var(--card-edge); border-top-color:var(--card-accent); box-shadow:0 10px 24px var(--card-shadow); }
 .project-card:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.card-thumb { width:100%; aspect-ratio:16/9; object-fit:contain; margin:0 0 14px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:9px; }
 .card-eyebrow { justify-self:start; padding:3px 11px; color:var(--card-accent-dark); background:var(--card-soft); border-radius:999px; font-size:.66rem; font-weight:800; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; }
 .card-title { margin-top:11px; color:var(--card-accent-dark); font-family:Georgia,"Times New Roman",serif; font-size:1.24rem; line-height:1.2; }
 .card-text { margin-top:9px; color:var(--soft-ink); font-size:.89rem; line-height:1.52; }
@@ -98,12 +99,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
       <h2 class="strand-title" id="strand-corruption">Corruption, trust and networks</h2>
       <div class="project-grid">
         <a class="project-card accent-rust" href="https://ekartem.github.io/corruption/">
+          <img class="card-thumb" src="thumbs/corruption.svg" alt="Schematic: a network of officials, part of it corrupt, and a falling curve of citizens&rsquo; trust" loading="lazy">
           <span class="card-eyebrow">Agent-based model</span>
           <span class="card-title">Corruption and Trust Dynamics</span>
           <span class="card-text">Two processes usually studied apart: officials capturing public money, and citizens’ trust in institutions eroding. At what level of perceived corruption does trust tip into collapse, and does transparency dissolve a corrupt network, fragment it, or just move it to more opaque channels?</span>
           <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Audio</span></span>
         </a>
         <a class="project-card accent-teal" href="https://ekartem.github.io/corruption2/">
+          <img class="card-thumb" src="thumbs/corruption2.svg" alt="Schematic: a patron-client pyramid; one member is removed and the clients left behind attach to others" loading="lazy">
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Corrupt-network resilience</span>
           <span class="card-text">Arrests remove people from a corrupt network without dissolving the network: someone is promoted, someone new is drawn in, the scheme resumes. How such a network withstands targeted disruption, and why the public is part of that system.</span>
@@ -116,12 +119,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
       <h2 class="strand-title" id="strand-military">Military organizational culture</h2>
       <div class="project-grid">
         <a class="project-card accent-green" href="https://ekartem.github.io/military/">
+          <img class="card-thumb" src="thumbs/military.svg" alt="Schematic: four states of holding a practice and the transitions between them" loading="lazy">
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Command Culture and Change from Below</span>
           <span class="card-text">Units formally follow mission command; everyday practice is often hierarchical. The program defines command culture in five layers and traces how it changes from below, with the model weighing intervention strategies before any field pilot.</span>
           <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span></span>
         </a>
         <a class="project-card accent-olive" href="https://ekartem.github.io/military2/">
+          <img class="card-thumb" src="thumbs/military2.svg" alt="Schematic: a rule appears, spreads, is written into the formal order and stays on paper" loading="lazy">
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Unwritten Rules of the Unit</span>
           <span class="card-text">Since 2022, contract service members and mobilized civilians serve side by side under two orders at once: the formal one and the unwritten one. How a psychological service can see those rules, and choose a stance toward each.</span>

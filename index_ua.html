@@ -42,6 +42,7 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 .project-card { display:grid; align-content:start; padding:19px 21px 17px; color:var(--ink); text-decoration:none; background:#fff; border:1px solid var(--line); border-top:4px solid var(--card-accent); border-radius:13px; transition:transform 160ms ease,border-color 160ms ease,background 160ms ease,box-shadow 160ms ease; }
 .project-card:hover { transform:translateY(-2px); background:var(--card-tint); border-color:var(--card-edge); border-top-color:var(--card-accent); box-shadow:0 10px 24px var(--card-shadow); }
 .project-card:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.card-thumb { width:100%; aspect-ratio:16/9; object-fit:contain; margin:0 0 14px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:9px; }
 .card-eyebrow { justify-self:start; padding:3px 11px; color:var(--card-accent-dark); background:var(--card-soft); border-radius:999px; font-size:.66rem; font-weight:800; line-height:1.4; letter-spacing:.09em; text-transform:uppercase; }
 .card-title { margin-top:11px; color:var(--card-accent-dark); font-family:Georgia,"Times New Roman",serif; font-size:1.2rem; line-height:1.22; }
 .card-text { margin-top:9px; color:var(--soft-ink); font-size:.89rem; line-height:1.52; }
@@ -98,12 +99,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
       <h2 class="strand-title" id="strand-corruption">Корупція, довіра та мережі</h2>
       <div class="project-grid">
         <a class="project-card accent-rust" href="https://ekartem.github.io/corruption/">
+          <img class="card-thumb" src="thumbs/corruption.svg" alt="Схема: мережа посадовців, частина з яких корумпована, і крива довіри громадян, що спадає" loading="lazy">
           <span class="card-eyebrow">Агентна модель</span>
           <span class="card-title">Динаміка корупції та довіри</span>
           <span class="card-text">Два процеси, які зазвичай розглядають окремо: привласнення публічних коштів посадовцями та ерозія довіри громадян до інституцій. За якого рівня сприйнятої корупції довіра переходить у колапс і чи руйнує прозорість корупційну мережу, фрагментує її чи лише переміщує до непрозоріших каналів?</span>
           <span class="card-meta"><span class="chip">Запустити модель</span><span class="chip">Простою мовою</span><span class="chip">Опис</span><span class="chip">EN / UA</span><span class="chip">Аудіо</span></span>
         </a>
         <a class="project-card accent-teal" href="https://ekartem.github.io/corruption2/">
+          <img class="card-thumb" src="thumbs/corruption2.svg" alt="Схема: патрон-клієнтська піраміда; одного учасника вилучено, а його клієнти приєднуються до інших" loading="lazy">
           <span class="card-eyebrow">Дослідницька програма</span>
           <span class="card-title">Стійкість корупційних мереж</span>
           <span class="card-text">Арешти вилучають людей із корупційної мережі, але не знищують саму мережу: одних підвищують, інших залучають ззовні, і схема відновлюється. Як така мережа витримує цілеспрямоване руйнування і чому суспільство є частиною цієї системи.</span>
@@ -116,12 +119,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
       <h2 class="strand-title" id="strand-military">Організаційна культура військових підрозділів</h2>
       <div class="project-grid">
         <a class="project-card accent-green" href="https://ekartem.github.io/military/">
+          <img class="card-thumb" src="thumbs/military.svg" alt="Схема: чотири стани дотримання практики та переходи між ними" loading="lazy">
           <span class="card-eyebrow">Дослідницька програма</span>
           <span class="card-title">Культура командування та її зміна знизу</span>
           <span class="card-text">Формально підрозділи застосовують місійне командування, але повсякденна практика часто лишається ієрархічною. Програма описує культуру командування на п’яти рівнях і простежує, як вона змінюється знизу; модель дає змогу попередньо оцінити стратегії втручання перед будь-яким польовим пілотуванням.</span>
           <span class="card-meta"><span class="chip">Запустити модель</span><span class="chip">Пропозиція</span><span class="chip">Опис</span><span class="chip">EN / UA</span></span>
         </a>
         <a class="project-card accent-olive" href="https://ekartem.github.io/military2/">
+          <img class="card-thumb" src="thumbs/military2.svg" alt="Схема: правило виникає, поширюється, потрапляє до писаного порядку і лишається на папері" loading="lazy">
           <span class="card-eyebrow">Дослідницька програма</span>
           <span class="card-title">Неписані правила підрозділу</span>
           <span class="card-text">Від 2022 року в підрозділах поруч служать військовослужбовці за контрактом і мобілізовані цивільні, а їхнє повсякдення регулюють два порядки водночас: формальний і неформальний. Як психологічна служба може побачити ці правила й обрати позицію щодо кожного з них.</span>

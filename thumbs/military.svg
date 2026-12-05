@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+
+  <defs>
+    <style type="text/css"><![CDATA[
+      .link   { stroke: #000; stroke-width: 3; fill: none; }
+      .lost   { stroke: #AAA; stroke-width: 3; fill: none; }
+      .dash   { stroke: #000; stroke-width: 3; fill: none; stroke-dasharray: 9,7; }
+      .curve  { stroke: #000; stroke-width: 5; fill: none; stroke-linecap: round; }
+      .white  { fill: #FFF; stroke: #000; stroke-width: 3; }
+      .light  { fill: #CCC; stroke: #000; stroke-width: 3; }
+      .dark   { fill: #666; stroke: #000; stroke-width: 3; }
+      .hatch  { fill: url(#diagonalStripes); stroke: #000; stroke-width: 3; }
+      .agent  { fill: #666; stroke: #000; stroke-width: 2; }
+      .ghost  { fill: #FFF; stroke: #000; stroke-width: 3; stroke-dasharray: 9,7; }
+    ]]></style>
+
+    <!-- Diagonal stripe pattern on an opaque light-gray ground -->
+    <pattern id="diagonalStripes" width="8" height="8"
+             patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#CCC" stroke="none"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#333" stroke-width="3"/>
+    </pattern>
+
+    <!-- Arrowhead: the tip sits 4px past the end of the line it closes -->
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="10"
+            refX="10" refY="5" orient="auto">
+      <polygon points="0 0, 14 5, 0 10" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#FFF"/>
+
+  <!-- ======================================================== -->
+  <!-- TRANSITIONS between the four states                      -->
+  <!-- ======================================================== -->
+  <g id="transitions">
+    <path class="link" d="M 144,70 L 332,70" marker-end="url(#arrowhead)"/>   <!-- none to fear -->
+    <path class="link" d="M 370,104 L 370,162" marker-end="url(#arrowhead)"/> <!-- fear to habit -->
+    <path class="link" d="M 336,200 L 148,200" marker-end="url(#arrowhead)"/> <!-- habit to conviction -->
+    <path class="link" d="M 110,104 L 110,162" marker-end="url(#arrowhead)"/> <!-- none to conviction -->
+  </g>
+
+  <!-- ======================================================== -->
+  <!-- STATES: white = none, stripes = fear, light = habit,     -->
+  <!--         dark = conviction                                -->
+  <!-- ======================================================== -->
+  <g id="states">
+    <circle class="white" cx="110" cy="70" r="34"/>
+    <circle class="hatch" cx="370" cy="70" r="34"/>
+    <circle class="light" cx="370" cy="200" r="34"/>
+    <circle class="dark" cx="110" cy="200" r="34"/>
+  </g>
+
+</svg>
