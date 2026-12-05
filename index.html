@@ -19,6 +19,8 @@ body { min-height:100vh; min-height:100svh; margin:0; display:grid; place-items:
 .lang-opt:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
 
 .masthead { text-align:center; }
+.portrait { display:block; width:128px; height:128px; margin:0 auto 18px; object-fit:cover; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line),0 6px 16px rgba(50,62,72,.16); }
+@media (max-width:560px) { .portrait{width:104px; height:104px; margin-bottom:14px} }
 .eyebrow { margin:0 0 16px; color:var(--muted); font-size:.74rem; font-weight:800; line-height:1.45; letter-spacing:.15em; text-transform:uppercase; }
 h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.2rem,6vw,3.7rem); font-weight:500; line-height:1.05; letter-spacing:-.035em; text-wrap:balance; }
 .subtitle { max-width:620px; margin:16px auto 0; color:var(--muted); font-size:1rem; line-height:1.5; }
@@ -42,7 +44,11 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 .project-card { display:grid; align-content:start; padding:19px 21px 17px; color:var(--ink); text-decoration:none; background:#fff; border:1px solid var(--line); border-top:4px solid var(--card-accent); border-radius:13px; transition:transform 160ms ease,border-color 160ms ease,background 160ms ease,box-shadow 160ms ease; }
 .project-card:hover { transform:translateY(-2px); background:var(--card-tint); border-color:var(--card-edge); border-top-color:var(--card-accent); box-shadow:0 10px 24px var(--card-shadow); }
 .project-card:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
-.card-thumb { width:100%; aspect-ratio:16/9; object-fit:contain; margin:0 0 14px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:9px; }
+.project-card { grid-template-columns:minmax(0,1fr) auto; column-gap:14px; }
+.card-thumb { grid-column:2; grid-row:1 / span 2; align-self:start; width:150px; aspect-ratio:16/9; object-fit:contain; padding:4px; background:#fff; border:1px solid var(--line); border-radius:8px; }
+.card-eyebrow { grid-column:1; grid-row:1; align-self:start; }
+.card-title { grid-column:1; grid-row:2; align-self:start; }
+.card-text, .card-meta { grid-column:1 / -1; }
 .card-eyebrow { justify-self:start; padding:3px 11px; color:var(--card-accent-dark); background:var(--card-soft); border-radius:999px; font-size:.66rem; font-weight:800; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; }
 .card-title { margin-top:11px; color:var(--card-accent-dark); font-family:Georgia,"Times New Roman",serif; font-size:1.24rem; line-height:1.2; }
 .card-text { margin-top:9px; color:var(--soft-ink); font-size:.89rem; line-height:1.52; }
@@ -69,6 +75,8 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 
 @media (max-width:760px) { .project-grid{grid-template-columns:1fr} }
 @media (max-width:560px) { body{padding:24px 16px} .landing-card{padding:26px 20px 28px;border-radius:16px} .lang-switch{margin:0 auto 18px} .profile-link{width:100%;justify-content:center} .pub{grid-template-columns:1fr;gap:4px} }
+@media (min-width:761px) { html{font-size:112.5%} .landing-card{width:min(100%,1120px)} h1{font-size:clamp(2.2rem,5vw,3.3rem)} .eyebrow,.strand-title,.lang-opt{font-size:.78rem} .bio p{font-size:1.02rem} .profile-link{font-size:.88rem} .card-eyebrow{font-size:.72rem} .card-text{font-size:.95rem} .chip{font-size:.76rem} .pub-year{font-size:.8rem} .pub-title{font-size:.98rem} .pub-venue{font-size:.84rem} .doc-byline{font-size:.86rem} .doc-byline .byline-copy{font-size:.8rem} }
+@media (max-width:560px) { .card-thumb{grid-row:1; width:92px} .card-eyebrow{align-self:center} .card-title{grid-column:1 / -1} }
 @media (prefers-reduced-motion:reduce) { .profile-link,.project-card,.lang-opt{transition:none} .profile-link:hover,.project-card:hover{transform:none} }
   </style>
 </head>
@@ -80,6 +88,7 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
     </div>
 
     <header class="masthead">
+      <img class="portrait" src="photo.jpg" alt="Artem Serdyuk" width="400" height="400">
       <p class="eyebrow">Sociology · Agent-based modelling</p>
       <h1 id="page-title">Artem Serdyuk</h1>
       <p class="subtitle">PhD in sociology · Senior Lecturer, Zhytomyr Polytechnic State University and National University of Kyiv-Mohyla Academy</p>
@@ -102,14 +111,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
           <img class="card-thumb" src="thumbs/corruption.svg" alt="Schematic: a network of officials, part of it corrupt, and a falling curve of citizens&rsquo; trust" loading="lazy">
           <span class="card-eyebrow">Agent-based model</span>
           <span class="card-title">Corruption and Trust Dynamics</span>
-          <span class="card-text">Two processes usually studied apart: officials capturing public money, and citizens’ trust in institutions eroding. At what level of perceived corruption does trust tip into collapse, and does transparency dissolve a corrupt network, fragment it, or just move it to more opaque channels?</span>
+          <span class="card-text">How stolen public money erodes citizens’ trust, and how lost trust makes further corruption easier.</span>
           <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Audio</span></span>
         </a>
         <a class="project-card accent-teal" href="https://ekartem.github.io/corruption2/">
           <img class="card-thumb" src="thumbs/corruption2.svg" alt="Schematic: a patron-client pyramid; one member is removed and the clients left behind attach to others" loading="lazy">
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Corrupt-network resilience</span>
-          <span class="card-text">Arrests remove people from a corrupt network without dissolving the network: someone is promoted, someone new is drawn in, the scheme resumes. How such a network withstands targeted disruption, and why the public is part of that system.</span>
+          <span class="card-text">Why arresting corrupt officials does not destroy the network they belong to.</span>
           <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Audio</span></span>
         </a>
       </div>
@@ -122,14 +131,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
           <img class="card-thumb" src="thumbs/military.svg" alt="Schematic: four states of holding a practice and the transitions between them" loading="lazy">
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Command Culture and Change from Below</span>
-          <span class="card-text">Units formally follow mission command; everyday practice is often hierarchical. The program defines command culture in five layers and traces how it changes from below, with the model weighing intervention strategies before any field pilot.</span>
+          <span class="card-text">Why mission command remains on paper, and which intervention produces changes that last after it ends.</span>
           <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span></span>
         </a>
         <a class="project-card accent-olive" href="https://ekartem.github.io/military2/">
           <img class="card-thumb" src="thumbs/military2.svg" alt="Schematic: a rule appears, spreads, is written into the formal order and stays on paper" loading="lazy">
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Unwritten Rules of the Unit</span>
-          <span class="card-text">Since 2022, contract service members and mobilized civilians serve side by side under two orders at once: the formal one and the unwritten one. How a psychological service can see those rules, and choose a stance toward each.</span>
+          <span class="card-text">How a unit’s psychological service can identify its unwritten rules and influence them without harming the people who rely on them.</span>
           <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span></span>
         </a>
       </div>
