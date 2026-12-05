@@ -75,10 +75,15 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
 
 @media (max-width:760px) { .project-grid{grid-template-columns:1fr} }
 @media (max-width:560px) { body{padding:24px 16px} .landing-card{padding:26px 20px 28px;border-radius:16px} .lang-switch{margin:0 auto 18px} .profile-link{width:100%;justify-content:center} .pub{grid-template-columns:1fr;gap:4px} }
-.subtitle{font-size:1.05rem} .bio p{font-size:1.08rem; color:var(--ink)} .profile-link{font-size:.92rem} .eyebrow,.strand-title{font-size:.82rem} .lang-opt{font-size:.8rem} .card-eyebrow{font-size:.76rem} .card-title{font-size:1.3rem} .card-text{font-size:1.02rem; color:var(--ink)} .chip{font-size:.8rem} .pub-year{font-size:.86rem} .pub-title{font-size:1.02rem} .pub-venue{font-size:.88rem} .doc-byline{font-size:.9rem} .doc-byline .byline-copy{font-size:.84rem}
-@media (min-width:761px) { html{font-size:125%} .landing-card{width:min(100%,1240px)} h1{font-size:clamp(2.2rem,4.6vw,3rem)} }
+.subtitle{font-size:1.05rem} .bio p{font-size:1rem; color:var(--ink)} .profile-link{font-size:.92rem} .eyebrow,.strand-title{font-size:.82rem} .lang-opt{font-size:.8rem} .card-eyebrow{font-size:.76rem} .card-title{font-size:1.3rem} .card-text{font-size:1rem; color:var(--ink)} .chip{font-size:.8rem} .pub-year{font-size:.86rem} .pub-title{font-size:1rem} .pub-venue{font-size:.88rem} .doc-byline{font-size:.9rem} .doc-byline .byline-copy{font-size:.84rem}
+@media (min-width:761px) { html{font-size:118.75%} .landing-card{width:min(100%,1180px)} h1{font-size:clamp(2.2rem,4.6vw,3rem)} }
 @media (max-width:760px) { html{font-size:106.25%} }
 @media (max-width:560px) { .card-thumb{grid-row:1; width:92px} .card-eyebrow{align-self:center} .card-title{grid-column:1 / -1} }
+.masthead { display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(22px,3.5vw,44px); align-items:start; text-align:left; }
+.masthead h1, .masthead .subtitle, .masthead .bio { max-width:none; margin-left:0; margin-right:0; }
+.masthead .profile-links { justify-content:flex-start; }
+.portrait { width:190px; height:190px; margin:6px 0 0; }
+@media (max-width:760px) { .masthead{grid-template-columns:1fr; gap:16px; text-align:center} .portrait{width:124px; height:124px; margin:0 auto} .masthead .bio{text-align:left} .masthead .profile-links{justify-content:center} }
 @media (prefers-reduced-motion:reduce) { .profile-link,.project-card,.lang-opt{transition:none} .profile-link:hover,.project-card:hover{transform:none} }
   </style>
 </head>
@@ -90,21 +95,22 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
     </div>
 
     <header class="masthead">
-      <img class="portrait" src="photo.jpg" alt="Artem Serdyuk" width="400" height="400">
-      <p class="eyebrow">Sociology · Agent-based modelling</p>
-      <h1 id="page-title">Artem Serdyuk</h1>
-      <p class="subtitle">PhD in sociology · Senior Lecturer, Zhytomyr Polytechnic State University and National University of Kyiv-Mohyla Academy</p>
+      <img class="portrait" src="photo.jpg" alt="Artem Serdyuk" width="480" height="480">
+      <div class="masthead-text">
+        <p class="eyebrow">Sociology · Agent-based modeling</p>
+        <h1 id="page-title">Artem Serdyuk</h1>
+        <p class="subtitle">PhD in sociology · Senior Lecturer, Zhytomyr Polytechnic State University and National University of Kyiv-Mohyla Academy</p>
+        <div class="bio">
+          <p>I am a sociologist who came to research from IT project management. I build agent-based models, simulations in which each person is a separate agent, and use them to study corruption, trust in institutions and the everyday culture of Ukrainian military units. I teach at Zhytomyr Polytechnic and Kyiv-Mohyla Academy. Each model below can be run in a browser and comes with a description.</p>
+        </div>
+        <nav class="profile-links" aria-label="Researcher profiles and contact">
+          <a class="profile-link" href="https://orcid.org/0000-0002-0060-1311" target="_blank" rel="noopener"><span class="dot dot-orcid" aria-hidden="true"></span>ORCID <span class="id">0000-0002-0060-1311</span></a>
+          <a class="profile-link" href="https://scholar.google.com/citations?user=2ZJHz2UAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Google Scholar</a>
+          <a class="profile-link" href="mailto:a.serdiuk@ukma.edu.ua"><span class="dot" aria-hidden="true"></span>a.serdiuk@ukma.edu.ua</a>
+          <a class="profile-link" href="Artem_Serdyuk_CV_EN.pdf" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>CV (PDF)</a>
+        </nav>
+      </div>
     </header>
-
-    <div class="bio">
-      <p>I build agent-based models, simulations in which each person is a separate agent. I use them to study how social order holds together and how it changes: corruption, institutional trust and patron–client networks, and the everyday culture of Ukrainian military units. I also work on the method itself: when agent-based modelling fits a social question, and how such models should be validated.</p>
-    </div>
-
-    <nav class="profile-links" aria-label="Researcher profiles and contact">
-      <a class="profile-link" href="https://orcid.org/0000-0002-0060-1311" target="_blank" rel="noopener"><span class="dot dot-orcid" aria-hidden="true"></span>ORCID <span class="id">0000-0002-0060-1311</span></a>
-      <a class="profile-link" href="https://scholar.google.com/citations?user=2ZJHz2UAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Google Scholar</a>
-      <a class="profile-link" href="mailto:a.serdiuk@ukma.edu.ua"><span class="dot" aria-hidden="true"></span>a.serdiuk@ukma.edu.ua</a>
-    </nav>
 
     <section class="strand" aria-labelledby="strand-corruption">
       <h2 class="strand-title" id="strand-corruption">Corruption, trust and networks</h2>
@@ -114,14 +120,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
           <span class="card-eyebrow">Agent-based model</span>
           <span class="card-title">Corruption and Trust Dynamics</span>
           <span class="card-text">How stolen public money erodes citizens’ trust, and how lost trust makes further corruption easier.</span>
-          <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Audio</span></span>
+          <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Introduction</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Audio</span></span>
         </a>
         <a class="project-card accent-teal" href="https://ekartem.github.io/corruption2/">
           <img class="card-thumb" src="thumbs/corruption2.svg" alt="Schematic: a patron-client pyramid; one member is removed and the clients left behind attach to others" loading="lazy">
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Corrupt-network resilience</span>
           <span class="card-text">Why arresting corrupt officials does not destroy the network they belong to.</span>
-          <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Audio</span></span>
+          <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Introduction</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Audio</span></span>
         </a>
       </div>
     </section>
@@ -134,14 +140,14 @@ h1 { max-width:670px; margin:0 auto; color:var(--accent-dark); font-family:Georg
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Command Culture and Change from Below</span>
           <span class="card-text">Why mission command remains on paper, and which intervention produces changes that last after it ends.</span>
-          <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span></span>
+          <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Introduction</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span></span>
         </a>
         <a class="project-card accent-olive" href="https://ekartem.github.io/military2/">
           <img class="card-thumb" src="thumbs/military2.svg" alt="Schematic: a rule appears, spreads, is written into the formal order and stays on paper" loading="lazy">
           <span class="card-eyebrow">Research program</span>
           <span class="card-title">Unwritten Rules of the Unit</span>
           <span class="card-text">How a unit’s psychological service can identify its unwritten rules and influence them without harming the people who rely on them.</span>
-          <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Plain language</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Video</span></span>
+          <span class="card-meta"><span class="chip">Run the model</span><span class="chip">Introduction</span><span class="chip">Proposal</span><span class="chip">Description</span><span class="chip">EN / UA</span><span class="chip">Video</span></span>
         </a>
       </div>
     </section>
